@@ -2,672 +2,1146 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>کوردیە | بەڕێوەبردنی بەرهەمەکان</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کوردیە | بازاڕی بەرهەمە کوردییەکان</title>
 
 <style>
-:root{
---gold:#ffd21f;
---black:#111;
---paper:#f7f4ed;
---line:#ddd;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-*{box-sizing:border-box}
-body{
-margin:0;
-background:var(--paper);
-color:#171717;
-font-family:Arial,Tahoma,sans-serif;
-line-height:1.65;
+
+body {
+  font-family: Arial, Tahoma, sans-serif;
+  background: #f7f4ed;
+  color: #171717;
+  line-height: 1.7;
 }
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-header{
-background:var(--black);
-color:#fff;
-padding:16px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-position:sticky;
-top:0;
-z-index:5;
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
-header strong{font-size:22px;color:var(--gold)}
-header span{font-size:13px;color:#bbb}
-.wrap{max-width:1050px;margin:28px auto;padding:0 16px}
-.panel{
-background:#fff;
-border-radius:18px;
-padding:22px;
-box-shadow:0 8px 28px #0000000c;
-margin-bottom:20px;
+
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
-h1,h2{margin:0 0 12px}
-h1{font-size:26px}
-h2{font-size:21px}
-.muted{color:#777;font-size:14px}
-.hidden{display:none!important}
-label{display:block;font-weight:700;margin:12px 0 6px}
-input,textarea{
-width:100%;
-border:1px solid #ddd;
-border-radius:10px;
-padding:12px;
-background:#fff;
-outline:none;
+
+/* HEADER */
+header {
+  background: #111;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 20px rgba(0,0,0,.18);
 }
-input:focus,textarea:focus{
-border-color:#c69d00;
-box-shadow:0 0 0 3px #ffd21f33;
+
+.navbar {
+  max-width: 1250px;
+  height: 90px;
+  margin: auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
 }
-textarea{min-height:105px;resize:vertical}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
+
+.brand-name {
+  justify-self: start;
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffd21f;
 }
-.btn{
-border:0;
-border-radius:10px;
-padding:11px 16px;
-font-weight:800;
+
+.center-logo {
+  justify-self: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  border: 2px solid #ffd21f;
 }
-.gold{background:var(--gold);color:#111}
-.dark{background:#171717;color:#fff}
-.light{background:#eee;color:#222}
-.danger{background:#ffe7e7;color:#a00}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.btn:disabled{opacity:.6;cursor:wait}
-.status{
-padding:10px 12px;
-border-radius:10px;
-background:#f2f2f2;
-margin:12px 0;
-font-size:14px;
-white-space:pre-wrap;
+
+.center-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.status.error{background:#ffe8e8;color:#9b0000}
-.status.ok{background:#e8f7ed;color:#12632c}
-.topline{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
+
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  gap: 10px;
 }
-.products{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px;
-margin-top:15px;
+
+.nav-btn {
+  border: 1px solid #333;
+  background: #1d1d1d;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  transition: .2s;
+  position: relative;
 }
-.item{
-border:1px solid #eee;
-border-radius:14px;
-overflow:hidden;
-background:#fff;
-display:grid;
-grid-template-columns:110px 1fr;
-min-height:120px;
+
+.nav-btn:hover {
+  background: #ffd21f;
+  color: #111;
 }
-.item img{
-width:110px;
-height:100%;
-min-height:120px;
-object-fit:cover;
-background:#eee;
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  background: #ffd21f;
+  color: #111;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
 }
-.itembody{padding:12px;min-width:0}
-.itembody strong{display:block}
-.price{color:#a98100;font-weight:900}
-.itemactions{
-display:flex;
-gap:7px;
-flex-wrap:wrap;
-margin-top:9px;
+
+/* HERO */
+.hero {
+  min-height: 510px;
+  background:
+    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),
+    radial-gradient(circle at center,#4a4100,#111 65%);
+  color: white;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 70px 20px;
 }
-.itemactions button{padding:6px 10px;font-size:13px}
-.preview{
-width:100%;
-max-height:220px;
-object-fit:contain;
-background:#f4f4f4;
-border-radius:12px;
-margin-top:10px;
+
+.hero-content {
+  max-width: 900px;
+  margin: auto;
 }
-@media(max-width:650px){
-.grid,.products{grid-template-columns:1fr}
-.wrap{margin:16px auto}
-.panel{padding:16px}
-header{padding:13px 15px}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,78px);
+  color: #ffd21f;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.hero h2 {
+  font-size: clamp(24px,4vw,42px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 19px;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #ffd21f;
+  color: #111;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.secondary-btn {
+  display: inline-block;
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+/* SEARCH */
+.search-area {
+  max-width: 1000px;
+  margin: -30px auto 0;
+  position: relative;
+  z-index: 5;
+  padding: 0 20px;
+}
+
+.search-box {
+  background: white;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.13);
+  display: flex;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 17px;
+  padding: 14px;
+  direction: rtl;
+}
+
+.search-box button {
+  background: #111;
+  color: #ffd21f;
+  border: none;
+  border-radius: 12px;
+  padding: 0 25px;
+  font-weight: bold;
+}
+
+/* PRODUCTS */
+.products-section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 55px 20px 70px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  margin-bottom: 5px;
+}
+
+.section-title p {
+  color: #777;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px rgba(0,0,0,.07);
+  transition: .2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-image {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #f5f5f5;
+  display: block;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-badge {
+  display: inline-block;
+  background: #fff2b8;
+  color: #8a6900;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.product-name {
+  font-size: 21px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.product-brand {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.product-description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 15px;
+  min-height: 45px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #9b7800;
+}
+
+.add-cart-btn {
+  background: #ffd21f;
+  color: #111;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+.add-cart-btn:hover {
+  background: #e9bd00;
+}
+
+.products-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: white;
+  border-radius: 15px;
+  padding: 35px 15px;
+  color: #777;
+}
+
+/* SELLER */
+.seller {
+  background: #ffd21f;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.seller h2 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.seller p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.seller-btn {
+  display: inline-block;
+  background: #111;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: white;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+footer .logo-text {
+  color: #ffd21f;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #999;
+}
+
+/* CART */
+.cart-section {
+  display: none;
+  min-height: 100vh;
+  background: #f7f4ed;
+  padding: 60px 20px;
+}
+
+.cart-wrapper {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cart-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.cart-header h1 {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.cart-header p {
+  color: #777;
+}
+
+.cart-box {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.08);
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.empty-cart-icon {
+  font-size: 70px;
+  margin-bottom: 15px;
+}
+
+.empty-cart p {
+  color: #777;
+  margin: 10px 0 25px;
+}
+
+.continue-btn {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-weight: 900;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  font-size: 17px;
+}
+
+.cart-item-info p {
+  color: #9b7800;
+  font-weight: bold;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-controls button {
+  border: none;
+  background: #ffd21f;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.remove-btn {
+  background: #ffe5e5 !important;
+  color: #b00020;
+}
+
+.cart-total {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  margin: 25px 0;
+}
+
+@media(max-width:850px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .navbar {
+    height: 75px;
+    padding: 0 12px;
+  }
+
+  .brand-name {
+    font-size: 21px;
+  }
+
+  .center-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nav-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 450px;
+  }
+
+  .search-box button {
+    padding: 0 15px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seller h2 {
+    font-size: 30px;
+  }
+
+  .cart-box {
+    padding: 18px;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- MAIN WEBSITE -->
+<div id="mainWebsite">
+
 <header>
-<div>
-<strong>کوردیە</strong><br>
-<span>پەناڵی بەڕێوەبردنی بەرهەمەکان</span>
+<nav class="navbar">
+
+<div class="brand-name">کوردیە</div>
+
+<div class="center-logo">
+<img src="FB_IMG_1790953402602.jpg" alt="لۆگۆی کوردیە">
 </div>
-<span id="adminEmail"></span>
+
+<div class="nav-actions">
+
+<button class="nav-btn"
+onclick="document.getElementById('searchInput').focus()">
+گەڕان
+</button>
+
+<button class="nav-btn" onclick="openCart()">
+🛒 سەبەت
+<span id="cartCount" class="cart-count">0</span>
+</button>
+
+</div>
+</nav>
 </header>
 
-<main class="wrap">
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
 
-<section class="panel" id="loginPanel">
-<h1>چوونەژوورەوەی ئەدمین</h1>
-<p class="muted">
-تەنیا ئەکاونتی ئەدمینی ڕێگەپێدراو دەتوانێت بەرهەمەکان بەڕێوەببات.
+<h1>کوردیە</h1>
+
+<h2>بازاڕی بەرهەمە کوردییەکان</h2>
+
+<p>
+بەرهەمە کوردییەکان و براندە ناوخۆییەکان لە یەک شوێن بدۆزەرەوە.
 </p>
 
-<label for="email">ئیمەیڵ</label>
-<input id="email" type="email"
-autocomplete="username"
-placeholder="ئیمەیڵی ئەدمین">
+<div class="hero-buttons">
 
-<label for="password">وشەی نهێنی</label>
-<input id="password" type="password"
-autocomplete="current-password"
-placeholder="وشەی نهێنی">
+<a href="#products" class="primary-btn">
+بینینی بەرهەمەکان
+</a>
 
-<div class="actions">
-<button class="btn gold" id="loginBtn">چوونەژوورەوە</button>
+<a href="https://wa.me/qr/TZGGZG6OVWXOM1"
+class="secondary-btn"
+target="_blank"
+rel="noopener noreferrer">
+ببە بە فرۆشیار
+</a>
+
 </div>
-
-<div class="status hidden" id="loginStatus"></div>
-</section>
-
-<section class="hidden" id="adminArea">
-
-<section class="panel">
-<div class="topline">
-<div>
-<h1>بەڕێوەبردنی بەرهەمەکان</h1>
-<div class="muted">
-زیادکردن، دەستکاریکردن و سڕینەوەی بەرهەمەکانی کوردیە
-</div>
-</div>
-<button class="btn dark" id="logoutBtn">چوونەدەرەوە</button>
 </div>
 </section>
 
-<section class="panel">
-<h2 id="formTitle">زیادکردنی بەرهەمی نوێ</h2>
+<!-- SEARCH -->
+<div class="search-area">
+<div class="search-box">
 
-<form id="productForm">
-<input id="productId" type="hidden">
+<input
+type="text"
+id="searchInput"
+placeholder="بگەڕێ بۆ بەرهەم یان براند..."
+>
 
-<label for="name">ناوی بەرهەم</label>
-<input id="name" maxlength="120" required
-placeholder="بۆ نموونە: هەنگوینی شاخ">
+<button onclick="searchProducts()">گەڕان</button>
 
-<div class="grid">
-<div>
-<label for="price">نرخ بە دیناری عێراقی</label>
-<input id="price" type="number" min="0" step="1"
-required placeholder="9000">
-</div>
-<div>
-<label for="brand">ناوی فرۆشیار / براند</label>
-<input id="brand" maxlength="100"
-placeholder="ناوی فرۆشیار">
 </div>
 </div>
 
-<label for="description">بیۆ / وەسفی بەرهەم</label>
-<textarea id="description" maxlength="2000"
-placeholder="زانیارییەکانی بەرهەم بنووسە..."></textarea>
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
 
-<div class="grid">
-<div>
-<label for="badge">تاگی بەرهەم</label>
-<input id="badge" maxlength="40"
-placeholder="نوێ، پڕفرۆش...">
-</div>
-<div>
-<label for="image">وێنەی بەرهەم (JPG / PNG / WebP تا 5MB)</label>
-<input id="image" type="file"
-accept="image/jpeg,image/png,image/webp">
-</div>
+<div class="section-title">
+<h2>بەرهەمەکان</h2>
+<p>بەرهەمە بەردەستەکانی کوردیە</p>
 </div>
 
-<img id="imagePreview" class="preview hidden" alt="پێشبینینی وێنە">
-
-<label>
-<input id="available" type="checkbox" checked
-style="width:auto;margin-left:7px">
-بەرهەم بەردەستە
-</label>
-
-<div class="actions">
-<button class="btn gold" id="saveBtn" type="submit">
-پاشەکەوتکردنی بەرهەم
-</button>
-<button class="btn light hidden" id="cancelEditBtn" type="button">
-هەڵوەشاندنەوەی دەستکاری
-</button>
+<div class="products-grid" id="productsGrid">
+<div class="products-message">چاوەڕێ بکە، بەرهەمەکان بار دەکرێن...</div>
 </div>
 
-<div class="status hidden" id="formStatus"></div>
-</form>
 </section>
 
-<section class="panel">
-<div class="topline">
-<h2>لیستی بەرهەمەکان</h2>
-<button class="btn light" id="refreshBtn">نوێکردنەوە</button>
+<!-- SELLER -->
+<section class="seller" id="seller">
+
+<h2>بەرهەمەکەت هەیە؟</h2>
+
+<p>
+ببە بە یەکێک لە فرۆشیارەکانی کوردیە
+و بەرهەمەکەت بە کڕیارانی زیاتر بناسێنە.
+</p>
+
+<a
+href="https://wa.me/qr/TZGGZG6OVWXOM1"
+class="seller-btn"
+target="_blank"
+rel="noopener noreferrer">
+ببە بە فرۆشیار
+</a>
+
+</section>
+
+<footer>
+
+<div class="logo-text">کوردیە</div>
+
+<p>بازاڕی بەرهەمە کوردییەکان</p>
+
+<p style="margin-top:15px;font-size:13px;">
+© 2026 کوردیە — هەموو مافەکان پارێزراون.
+</p>
+
+</footer>
+
 </div>
-<div class="products" id="productsList"></div>
-<div class="status hidden" id="listStatus"></div>
+
+<!-- CART PAGE -->
+<section class="cart-section" id="cartSection">
+
+<div class="cart-wrapper">
+
+<div class="cart-header">
+<h1>🛒 سەبەتەکەت</h1>
+<p>کاڵاکانی هەڵبژێردراوت لێرە دەبینیت</p>
+</div>
+
+<div class="cart-box">
+<div id="cartContent"></div>
+</div>
+
+</div>
 </section>
 
-</section>
-</main>
-
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-(() => {
+
+// ======================================
+// SUPABASE SETTINGS
+// ======================================
 
 const SUPABASE_URL =
 "https://sjdfusncarrqyvnzwssa.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
+const SUPABASE_KEY =
 "sb_publishable_vINGP9TZVJs2bjBG5FemKg_FRg-RgbY";
 
-const ADMIN_USER_ID =
-"566affe4-d0b3-4f35-aa33-d68755998228";
-
-const BUCKET = "products-images";
-
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_PUBLISHABLE_KEY
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
-const $ = id => document.getElementById(id);
+// ======================================
+// VARIABLES
+// ======================================
 
-const show = (id,message,kind="") => {
-const el = $(id);
-el.textContent = message;
-el.className = "status" + (kind ? " " + kind : "");
-};
+let products = [];
 
-const hide = id => $(id).classList.add("hidden");
-const reveal = id => $(id).classList.remove("hidden");
-
-const money = n =>
-Number(n || 0).toLocaleString("en-US") + " دینار";
-
-const safe = s =>
-String(s ?? "").replace(/[&<>"']/g,c => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-
-async function ensureAdmin() {
-
-const {data:{user},error} = await db.auth.getUser();
-
-if(error || !user) {
-hide("adminArea");
-reveal("loginPanel");
-return false;
-}
-
-if(user.id !== ADMIN_USER_ID) {
-await db.auth.signOut();
-hide("adminArea");
-reveal("loginPanel");
-show("loginStatus",
-"ئەم ئەکاونتە مۆڵەتی ئەدمینی نییە.",
-"error");
-return false;
-}
-
-$("adminEmail").textContent = user.email || "ئەدمین";
-
-hide("loginPanel");
-reveal("adminArea");
-
-await loadProducts();
-
-return true;
-}
-
-$("loginBtn").addEventListener("click",async () => {
-
-hide("loginStatus");
-
-const email = $("email").value.trim();
-const password = $("password").value;
-
-if(!email || !password) {
-return show("loginStatus",
-"ئیمەیڵ و وشەی نهێنی پڕ بکەرەوە.",
-"error");
-}
-
-$("loginBtn").disabled = true;
-$("loginBtn").textContent = "چاوەڕوان بە...";
+let cart = [];
 
 try {
-
-const {error} = await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error) throw error;
-
-const ok = await ensureAdmin();
-
-if(!ok) reveal("loginPanel");
-
-} catch(err) {
-
-show("loginStatus",
-"چوونەژوورەوە سەرکەوتوو نەبوو: " + err.message,
-"error");
-
-} finally {
-
-$("loginBtn").disabled = false;
-$("loginBtn").textContent = "چوونەژوورەوە";
-
+  cart = JSON.parse(localStorage.getItem("kurdia_cart")) || [];
+} catch {
+  cart = [];
 }
 
-});
+// ======================================
+// FORMAT PRICE
+// ======================================
 
-$("logoutBtn").addEventListener("click",async () => {
-await db.auth.signOut();
-location.reload();
-});
+function formatPrice(price) {
+  const number = Number(price) || 0;
+  return number.toLocaleString("en-US") + " دینار";
+}
+
+// ======================================
+// SAFE TEXT
+// ======================================
+
+function makeText(tag, className, value) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = value || "";
+  return element;
+}
+
+// ======================================
+// LOAD PRODUCTS FROM SUPABASE
+// ======================================
 
 async function loadProducts() {
 
-show("listStatus","بەرهەمەکان بار دەکرێن...");
+  const grid = document.getElementById("productsGrid");
 
-const {data,error} = await db
-.from("products")
-.select("*")
-.order("created_at",{ascending:false});
+  grid.innerHTML =
+    '<div class="products-message">چاوەڕێ بکە، بەرهەمەکان بار دەکرێن...</div>';
 
-if(error) {
-return show("listStatus",
-"هەڵە لە وەرگرتنی بەرهەمەکان: " + error.message,
-"error");
+  try {
+
+    const { data, error } = await supabaseClient
+      .from("products")
+      .select("*")
+      .eq("is_available", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    products = data || [];
+
+    displayProducts(products);
+
+  } catch (error) {
+
+    console.error("Products loading error:", error);
+
+    grid.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "products-message";
+    message.textContent =
+      "نەتوانرا بەرهەمەکان بار بکرێن. تکایە دواتر هەوڵ بدەرەوە.";
+
+    grid.appendChild(message);
+
+  }
 }
 
-const list = $("productsList");
-list.innerHTML = "";
+// ======================================
+// DISPLAY PRODUCTS
+// ======================================
 
-if(!data || !data.length) {
-show("listStatus","هێشتا هیچ بەرهەمێک زیاد نەکراوە.");
-return;
+function displayProducts(list) {
+
+  const grid = document.getElementById("productsGrid");
+
+  grid.innerHTML = "";
+
+  if (!list.length) {
+
+    const empty = document.createElement("div");
+    empty.className = "products-message";
+    empty.textContent = "هیچ بەرهەمێکی بەردەست نییە.";
+
+    grid.appendChild(empty);
+    return;
+  }
+
+  list.forEach(product => {
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.className = "product-image";
+    image.alt = product.name || "بەرهەم";
+    image.loading = "lazy";
+
+    image.src = product.image_url || "";
+    image.onerror = function() {
+      this.style.display = "none";
+    };
+
+    card.appendChild(image);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    if (product.badge) {
+      info.appendChild(
+        makeText("span", "product-badge", product.badge)
+      );
+    }
+
+    info.appendChild(
+      makeText("h3", "product-name", product.name)
+    );
+
+    if (product.brand) {
+      info.appendChild(
+        makeText("div", "product-brand", product.brand)
+      );
+    }
+
+    info.appendChild(
+      makeText(
+        "p",
+        "product-description",
+        product.description || ""
+      )
+    );
+
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
+
+    bottom.appendChild(
+      makeText(
+        "span",
+        "product-price",
+        formatPrice(product.price)
+      )
+    );
+
+    const button = document.createElement("button");
+    button.className = "add-cart-btn";
+    button.textContent = "زیادکردن بۆ سەبەت";
+    button.addEventListener("click", () => addToCart(product.id));
+
+    bottom.appendChild(button);
+
+    info.appendChild(bottom);
+    card.appendChild(info);
+    grid.appendChild(card);
+
+  });
 }
 
-hide("listStatus");
+// ======================================
+// SEARCH PRODUCTS
+// ======================================
 
-data.forEach(p => {
+function searchProducts() {
 
-const card = document.createElement("article");
-card.className = "item";
+  const value = document
+    .getElementById("searchInput")
+    .value
+    .trim()
+    .toLowerCase();
 
-const image = p.image_url
-? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
-: `<div style="display:grid;place-items:center;background:#eee;font-size:35px">🛍️</div>`;
+  if (!value) {
+    displayProducts(products);
+    return;
+  }
 
-card.innerHTML = `
-${image}
-<div class="itembody">
-<strong>${safe(p.name)}</strong>
-<div class="muted">${safe(p.brand || "بێ ناوی فرۆشیار")}</div>
-<div class="price">${money(p.price)}</div>
-<div class="muted">${p.is_available ? "بەردەستە" : "بەردەست نییە"}</div>
-<div class="itemactions">
-<button class="btn light edit">دەستکاری</button>
-<button class="btn danger delete">سڕینەوە</button>
-</div>
-</div>
-`;
+  const filtered = products.filter(product => {
 
-card.querySelector(".edit").addEventListener(
-"click",() => editProduct(p)
-);
+    const name = String(product.name || "").toLowerCase();
+    const brand = String(product.brand || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
 
-card.querySelector(".delete").addEventListener(
-"click",() => deleteProduct(p)
-);
+    return (
+      name.includes(value) ||
+      brand.includes(value) ||
+      description.includes(value)
+    );
 
-list.appendChild(card);
+  });
 
-});
-
+  displayProducts(filtered);
 }
 
-function editProduct(p) {
+document
+  .getElementById("searchInput")
+  .addEventListener("input", searchProducts);
 
-$("productId").value = p.id;
-$("name").value = p.name || "";
-$("price").value = p.price ?? "";
-$("brand").value = p.brand || "";
-$("description").value = p.description || "";
-$("badge").value = p.badge || "";
+// ======================================
+// ADD TO CART
+// ======================================
 
-$("available").checked = p.is_available !== false;
-$("image").value = "";
+function addToCart(productId) {
 
-$("formTitle").textContent = "دەستکاریکردنی بەرهەم";
-$("saveBtn").textContent = "پاشەکەوتکردنی گۆڕانکاری";
+  const product = products.find(
+    item => String(item.id) === String(productId)
+  );
 
-reveal("cancelEditBtn");
+  if (!product) return;
 
-if(p.image_url) {
-$("imagePreview").src = p.image_url;
-reveal("imagePreview");
-} else {
-hide("imagePreview");
+  const existing = cart.find(
+    item => String(item.id) === String(productId)
+  );
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price) || 0,
+      image_url: product.image_url || "",
+      quantity: 1
+    });
+  }
+
+  saveCart();
+
+  alert("بەرهەمەکە زیاد کرا بۆ سەبەتەکەت.");
 }
 
-window.scrollTo({top:0,behavior:"smooth"});
+// ======================================
+// SAVE CART
+// ======================================
 
+function saveCart() {
+
+  localStorage.setItem(
+    "kurdia_cart",
+    JSON.stringify(cart)
+  );
+
+  updateCartCount();
 }
 
-function resetForm() {
+// ======================================
+// CART COUNT
+// ======================================
 
-$("productForm").reset();
-$("productId").value = "";
-$("available").checked = true;
+function updateCartCount() {
 
-$("formTitle").textContent = "زیادکردنی بەرهەمی نوێ";
-$("saveBtn").textContent = "پاشەکەوتکردنی بەرهەم";
+  const count = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
-hide("cancelEditBtn");
-hide("imagePreview");
-hide("formStatus");
+  const badge = document.getElementById("cartCount");
 
+  badge.textContent = count;
+  badge.style.display = count > 0 ? "flex" : "none";
 }
 
-$("cancelEditBtn").addEventListener("click",resetForm);
+// ======================================
+// OPEN CART
+// ======================================
 
-$("image").addEventListener("change",() => {
+function openCart() {
 
-const file = $("image").files[0];
+  document.getElementById("mainWebsite").style.display = "none";
 
-if(!file) {
-hide("imagePreview");
-return;
+  document.getElementById("cartSection").style.display = "block";
+
+  renderCart();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-if(file.size > 5 * 1024 * 1024) {
-$("image").value = "";
-return show("formStatus",
-"قەبارەی وێنە نابێت لە 5MB زیاتر بێت.",
-"error");
+// ======================================
+// CLOSE CART
+// ======================================
+
+function closeCart() {
+
+  document.getElementById("cartSection").style.display = "none";
+
+  document.getElementById("mainWebsite").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-$("image").value = "";
-return show("formStatus",
-"تەنیا JPG، PNG یان WebP ڕێگەپێدراوە.",
-"error");
+// ======================================
+// CHANGE QUANTITY
+// ======================================
+
+function changeQuantity(productId, amount) {
+
+  const item = cart.find(
+    product => String(product.id) === String(productId)
+  );
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(
+      product => String(product.id) !== String(productId)
+    );
+  }
+
+  saveCart();
+  renderCart();
 }
 
-$("imagePreview").src = URL.createObjectURL(file);
-reveal("imagePreview");
+// ======================================
+// REMOVE ITEM
+// ======================================
 
-});
+function removeFromCart(productId) {
 
-async function uploadImage(file) {
+  cart = cart.filter(
+    item => String(item.id) !== String(productId)
+  );
 
-const ext = file.name.split(".").pop().toLowerCase();
-
-const path =
-`${Date.now()}-${crypto.randomUUID()}.${ext}`;
-
-const {error} = await db.storage
-.from(BUCKET)
-.upload(path,file,{
-upsert:false,
-contentType:file.type
-});
-
-if(error) throw error;
-
-const {data} = db.storage
-.from(BUCKET)
-.getPublicUrl(path);
-
-return data.publicUrl;
-
+  saveCart();
+  renderCart();
 }
 
-$("productForm").addEventListener("submit",async e => {
+// ======================================
+// RENDER CART
+// ======================================
 
-e.preventDefault();
-hide("formStatus");
+function renderCart() {
 
-const id = $("productId").value;
+  const content = document.getElementById("cartContent");
 
-const payload = {
-name:$("name").value.trim(),
-price:Number($("price").value),
-brand:$("brand").value.trim() || null,
-description:$("description").value.trim() || null,
-badge:$("badge").value.trim() || null,
-is_available:$("available").checked
-};
+  content.innerHTML = "";
 
-if(!payload.name ||
-!Number.isFinite(payload.price) ||
-payload.price < 0) {
+  if (cart.length === 0) {
 
-return show("formStatus",
-"ناو و نرخ بە دروستی پڕ بکەرەوە.",
-"error");
+    const empty = document.createElement("div");
+    empty.className = "empty-cart";
 
+    empty.innerHTML = `
+      <div class="empty-cart-icon">🛒</div>
+      <h2>سەبەتەکەت بەتاڵە</h2>
+      <p>هێشتا هیچ کاڵایەکت زیاد نەکردووە.</p>
+    `;
+
+    const button = document.createElement("button");
+    button.className = "continue-btn";
+    button.textContent = "گەڕانەوە بۆ سەرەتا";
+    button.onclick = closeCart;
+
+    empty.appendChild(button);
+    content.appendChild(empty);
+
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach(item => {
+
+    total += item.price * item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const image = document.createElement("img");
+    image.src = item.image_url || "";
+    image.alt = item.name || "بەرهەم";
+
+    const info = document.createElement("div");
+    info.className = "cart-item-info";
+
+    info.appendChild(
+      makeText("h3", "", item.name)
+    );
+
+    info.appendChild(
+      makeText("p", "", formatPrice(item.price * item.quantity))
+    );
+
+    const controls = document.createElement("div");
+    controls.className = "quantity-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.onclick = () => changeQuantity(item.id, -1);
+
+    const quantity = document.createElement("span");
+    quantity.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.onclick = () => changeQuantity(item.id, 1);
+
+    const remove = document.createElement("button");
+    remove.textContent = "×";
+    remove.className = "remove-btn";
+    remove.onclick = () => removeFromCart(item.id);
+
+    controls.append(minus, quantity, plus, remove);
+
+    row.append(image, info, controls);
+
+    content.appendChild(row);
+
+  });
+
+  const totalElement = document.createElement("div");
+  totalElement.className = "cart-total";
+  totalElement.textContent = "کۆی گشتی: " + formatPrice(total);
+
+  content.appendChild(totalElement);
+
+  const button = document.createElement("button");
+  button.className = "continue-btn";
+  button.textContent = "گەڕانەوە بۆ بەرهەمەکان";
+  button.onclick = closeCart;
+
+  content.appendChild(button);
 }
 
-$("saveBtn").disabled = true;
-$("saveBtn").textContent = "پاشەکەوت دەکرێت...";
+// ======================================
+// START WEBSITE
+// ======================================
 
-try {
+updateCartCount();
+loadProducts();
 
-const file = $("image").files[0];
-
-if(file) {
-payload.image_url = await uploadImage(file);
-}
-
-let result;
-
-if(id) {
-
-result = await db
-.from("products")
-.update(payload)
-.eq("id",id);
-
-} else {
-
-result = await db
-.from("products")
-.insert(payload);
-
-}
-
-if(result.error) throw result.error;
-
-resetForm();
-
-show("formStatus",
-"بەرهەم بە سەرکەوتوویی پاشەکەوت کرا.",
-"ok");
-
-await loadProducts();
-
-} catch(err) {
-
-show("formStatus",
-"هەڵە لە پاشەکەوتکردن: " + err.message,
-"error");
-
-} finally {
-
-$("saveBtn").disabled = false;
-
-}
-
-});
-
-async function deleteProduct(p) {
-
-if(!confirm(`دڵنیایت لە سڕینەوەی «${p.name}»؟`)) {
-return;
-}
-
-const {error} = await db
-.from("products")
-.delete()
-.eq("id",p.id);
-
-if(error) {
-return show("listStatus",
-"هەڵە لە سڕینەوە: " + error.message,
-"error");
-}
-
-show("listStatus","بەرهەم سڕایەوە.","ok");
-
-await loadProducts();
-
-}
-
-$("refreshBtn").addEventListener("click",loadProducts);
-
-db.auth.onAuthStateChange((_event,session) => {
-
-if(!session?.user) {
-hide("adminArea");
-reveal("loginPanel");
-$("adminEmail").textContent = "";
-}
-
-});
-
-ensureAdmin();
-
-})();
 </script>
 
 </body>
