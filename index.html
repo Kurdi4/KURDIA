@@ -8,622 +8,684 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma,sans-serif;background:#f7f4ed;color:#171717;line-height:1.7}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:#f7f4ed;
+color:#171717;
+line-height:1.7;
+}
+
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 
 /* HEADER */
-header{background:#111;color:white;position:sticky;top:0;z-index:1000;box-shadow:0 3px 20px rgba(0,0,0,.18)}
-.navbar{max-width:1250px;height:90px;margin:auto;padding:0 25px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.brand-name{justify-self:start;font-size:28px;font-weight:900;color:#ffd21f}
-.center-logo{justify-self:center;width:64px;height:64px;border-radius:50%;overflow:hidden;background:white;border:2px solid #ffd21f;box-shadow:0 0 18px rgba(255,210,31,.25)}
-.center-logo img{width:100%;height:100%;object-fit:cover}
-.nav-actions{justify-self:end;display:flex;gap:10px}
-.nav-btn{border:1px solid #333;background:#1d1d1d;color:white;padding:10px 16px;border-radius:10px;transition:.2s;position:relative}
-.nav-btn:hover{background:#ffd21f;color:#111}
-.cart-count{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 5px;background:#ffd21f;color:#111;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+header{
+background:#111;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 3px 20px rgba(0,0,0,.18);
+}
+
+.navbar{
+max-width:1250px;
+height:90px;
+margin:auto;
+padding:0 25px;
+display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+}
+
+.brand-name{
+justify-self:start;
+font-size:28px;
+font-weight:900;
+color:#ffd21f;
+}
+
+.center-logo{
+justify-self:center;
+width:64px;
+height:64px;
+border-radius:50%;
+overflow:hidden;
+background:white;
+border:2px solid #ffd21f;
+box-shadow:0 0 18px rgba(255,210,31,.25);
+}
+
+.center-logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.nav-actions{
+justify-self:end;
+display:flex;
+gap:10px;
+}
+
+.nav-btn{
+border:1px solid #333;
+background:#1d1d1d;
+color:white;
+padding:10px 16px;
+border-radius:10px;
+transition:.2s;
+position:relative;
+}
+
+.nav-btn:hover{
+background:#ffd21f;
+color:#111;
+}
+
+.cart-count{
+position:absolute;
+top:-8px;
+right:-8px;
+min-width:22px;
+height:22px;
+padding:0 5px;
+background:#ffd21f;
+color:#111;
+border-radius:50%;
+display:none;
+align-items:center;
+justify-content:center;
+font-size:12px;
+font-weight:900;
+}
 
 /* HERO */
-.hero{min-height:510px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),radial-gradient(circle at center,#4a4100,#111 65%);color:white;display:flex;align-items:center;text-align:center;padding:70px 20px}
-.hero-content{max-width:900px;margin:auto}
-.hero h1{font-size:clamp(40px,7vw,78px);color:#ffd21f;font-weight:900;margin-bottom:15px}
-.hero h2{font-size:clamp(24px,4vw,42px);margin-bottom:15px}
-.hero p{color:#ddd;font-size:19px;max-width:700px;margin:0 auto 30px}
-.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.primary-btn{background:#ffd21f;color:#111;border:none;padding:14px 25px;border-radius:12px;font-weight:900;font-size:16px}
-.secondary-btn{background:transparent;color:white;border:1px solid #777;padding:14px 25px;border-radius:12px;font-weight:700}
+.hero{
+min-height:510px;
+background:
+linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),
+radial-gradient(circle at center,#4a4100,#111 65%);
+color:white;
+display:flex;
+align-items:center;
+text-align:center;
+padding:70px 20px;
+}
+
+.hero-content{
+max-width:900px;
+margin:auto;
+}
+
+.hero h1{
+font-size:clamp(40px,7vw,78px);
+color:#ffd21f;
+font-weight:900;
+margin-bottom:15px;
+}
+
+.hero h2{
+font-size:clamp(24px,4vw,42px);
+margin-bottom:15px;
+}
+
+.hero p{
+color:#ddd;
+font-size:19px;
+max-width:700px;
+margin:0 auto 30px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.primary-btn{
+background:#ffd21f;
+color:#111;
+border:none;
+padding:14px 25px;
+border-radius:12px;
+font-weight:900;
+font-size:16px;
+}
+
+.secondary-btn{
+background:transparent;
+color:white;
+border:1px solid #777;
+padding:14px 25px;
+border-radius:12px;
+font-weight:700;
+}
 
 /* SEARCH */
-.search-area{max-width:1000px;margin:-30px auto 25px;position:relative;z-index:5;padding:0 20px}
-.search-box{background:white;border-radius:18px;padding:10px;box-shadow:0 10px 35px rgba(0,0,0,.13);display:flex}
-.search-box input{flex:1;min-width:0;border:none;outline:none;font-size:17px;padding:14px;direction:rtl}
-.search-box button{background:#111;color:#ffd21f;border:none;border-radius:12px;padding:0 25px;font-weight:bold}
+.search-area{
+max-width:1000px;
+margin:-30px auto 0;
+position:relative;
+z-index:5;
+padding:0 20px;
+}
 
-/* GENERAL */
-.container{max-width:1250px;margin:auto;padding:0 25px}
-.section{padding:65px 0}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:35px;margin-bottom:7px}
-.section-title p{color:#777}
+.search-box{
+background:white;
+border-radius:18px;
+padding:10px;
+box-shadow:0 10px 35px rgba(0,0,0,.13);
+display:flex;
+}
 
-/* PRODUCTS */
-.products-section{background:#111;color:white}
-.products-section .section-title p{color:#aaa}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product-card{background:#1b1b1b;border:1px solid #292929;border-radius:18px;overflow:hidden;position:relative;transition:.25s}
-.product-card:hover{transform:translateY(-6px);border-color:#ffd21f}
-.product-image{height:250px;background:#252525;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:12px;right:12px;background:#ffd21f;color:#111;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:bold;z-index:2}
-.heart{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:none;background:white;font-size:18px;z-index:2}
-.product-info{padding:18px}
-.brand{color:#ffd21f;font-size:13px;font-weight:bold}
-.product-name{font-size:18px;font-weight:bold;margin:5px 0}
-.rating{color:#ffd21f;font-size:14px}
-.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
-.price{color:#ffd21f;font-size:20px;font-weight:900}
-.add-btn{background:#ffd21f;color:#111;border:none;padding:9px 13px;border-radius:9px;font-weight:bold}
+.search-box input{
+flex:1;
+min-width:0;
+border:none;
+outline:none;
+font-size:17px;
+padding:14px;
+direction:rtl;
+}
 
-/* PRODUCT DETAIL */
-.product-detail{background:#f7f4ed;padding:80px 0}
-.back-btn{display:inline-block;margin-bottom:25px;background:white;border:1px solid #ddd;padding:10px 17px;border-radius:10px;font-weight:bold}
-.detail-box{background:white;border-radius:25px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:45px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
-.detail-image{min-height:500px;background:#f1eee6;border-radius:20px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-.detail-image img{width:100%;height:500px;object-fit:cover;border-radius:20px}
-.detail-content{padding:20px 5px}
-.detail-brand{color:#c69d00;font-weight:900;font-size:15px}
-.detail-content h1{font-size:42px;margin:10px 0}
-.detail-rating{margin:12px 0;color:#d5a900;font-size:18px}
-.detail-price{font-size:34px;color:#c69d00;font-weight:900;margin:20px 0}
-.detail-category{display:inline-block;background:#fff4b8;color:#8a6b00;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold;margin-bottom:15px}
-.detail-description{color:#666;font-size:17px;margin-bottom:25px}
-.quantity-title{font-weight:bold;margin-bottom:8px}
-.quantity{display:flex;width:140px;border:1px solid #ddd;border-radius:10px;overflow:hidden;margin-bottom:25px}
-.quantity button{width:40px;border:none;background:#f2f2f2;font-size:20px}
-.quantity span{flex:1;display:flex;align-items:center;justify-content:center}
-.detail-actions{display:flex;gap:12px;flex-wrap:wrap}
-.buy-btn{background:#111;color:#ffd21f;border:none;padding:15px 25px;border-radius:12px;font-size:16px;font-weight:900}
-.cart-btn{background:#ffd21f;color:#111;border:none;padding:15px 25px;border-radius:12px;font-size:16px;font-weight:900}
+.search-box button{
+background:#111;
+color:#ffd21f;
+border:none;
+border-radius:12px;
+padding:0 25px;
+font-weight:bold;
+}
 
-/* CART */
-.cart-section{display:none;min-height:100vh;background:#f7f4ed;padding:60px 20px}
-.cart-wrapper{max-width:1000px;margin:auto}
-.cart-header{text-align:center;margin-bottom:35px}
-.cart-header h1{font-size:40px;margin-bottom:8px}
-.cart-header p{color:#777}
-.cart-box{background:white;border-radius:22px;padding:25px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
-.cart-store{background:#111;color:white;padding:16px 20px;border-radius:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.cart-store-name{color:#ffd21f;font-weight:900}
-.cart-item{display:grid;grid-template-columns:100px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #eee}
-.cart-item-image{width:100px;height:100px;border-radius:14px;overflow:hidden;background:#f1eee6}
-.cart-item-image img{width:100%;height:100%;object-fit:cover}
-.cart-item-name{font-size:19px;font-weight:900;margin-bottom:5px}
-.cart-item-brand{color:#777;font-size:14px;margin-bottom:8px}
-.cart-item-price{color:#c69d00;font-weight:900}
-.cart-item-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
-.cart-qty-btn{width:32px;height:32px;border:1px solid #ddd;background:#f7f7f7;border-radius:7px;font-size:18px}
-.cart-qty-number{min-width:30px;text-align:center;font-weight:bold}
-.remove-item{border:none;background:#ffe8e8;color:#c00000;padding:8px 12px;border-radius:8px;font-weight:bold;margin-top:10px}
-.cart-item-total{font-size:19px;font-weight:900;color:#111;white-space:nowrap}
-.cart-summary{margin-top:25px;padding-top:20px;border-top:2px solid #eee}
-.summary-row{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-bottom:20px}
-.summary-total{color:#c69d00;font-size:25px}
-.cart-actions{display:flex;gap:12px;flex-wrap:wrap}
-.checkout-btn{flex:1;min-width:220px;background:#ffd21f;color:#111;border:none;padding:15px 20px;border-radius:12px;font-weight:900;font-size:16px}
-.continue-btn{background:#111;color:white;border:none;padding:15px 25px;border-radius:12px;font-weight:900}
-.clear-cart-btn{background:#ffe8e8;color:#c00000;border:none;padding:15px 20px;border-radius:12px;font-weight:900}
-.empty-cart{text-align:center;padding:70px 20px}
-.empty-cart-icon{font-size:70px;margin-bottom:15px}
-.empty-cart h2{margin-bottom:10px}
-.empty-cart p{color:#777;margin-bottom:25px}
-
-/* BRANDS */
-.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.brand-card{background:white;border:1px solid #eee;padding:30px;border-radius:18px;text-align:center;font-size:22px;font-weight:900}
+/* SPACE AFTER SEARCH */
+.content-space{
+height:50px;
+background:#f7f4ed;
+}
 
 /* SELLER */
-.seller{background:#ffd21f;padding:65px 20px;text-align:center}
-.seller h2{font-size:38px;margin-bottom:10px}
-.seller p{max-width:650px;margin:0 auto 25px}
-.seller-btn{display:inline-block;background:#111;color:white;border:none;padding:14px 28px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;transition:.2s}
-.seller-btn:hover{background:#222;transform:translateY(-2px)}
+.seller{
+background:#ffd21f;
+padding:65px 20px;
+text-align:center;
+}
+
+.seller h2{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.seller p{
+max-width:650px;
+margin:0 auto 25px;
+}
+
+.seller-btn{
+display:inline-block;
+background:#111;
+color:white;
+border:none;
+padding:14px 28px;
+border-radius:12px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+
+.seller-btn:hover{
+background:#222;
+transform:translateY(-2px);
+}
 
 /* FOOTER */
-footer{background:#111;color:white;padding:45px 20px;text-align:center}
-footer .logo-text{color:#ffd21f;font-size:28px;font-weight:900;margin-bottom:10px}
-footer p{color:#999}
+footer{
+background:#111;
+color:white;
+padding:45px 20px;
+text-align:center;
+}
+
+footer .logo-text{
+color:#ffd21f;
+font-size:28px;
+font-weight:900;
+margin-bottom:10px;
+}
+
+footer p{
+color:#999;
+}
+
+/* CART */
+.cart-section{
+display:none;
+min-height:100vh;
+background:#f7f4ed;
+padding:60px 20px;
+}
+
+.cart-wrapper{
+max-width:1000px;
+margin:auto;
+}
+
+.cart-header{
+text-align:center;
+margin-bottom:35px;
+}
+
+.cart-header h1{
+font-size:40px;
+margin-bottom:8px;
+}
+
+.cart-header p{
+color:#777;
+}
+
+.cart-box{
+background:white;
+border-radius:22px;
+padding:25px;
+box-shadow:0 12px 40px rgba(0,0,0,.08);
+}
+
+.empty-cart{
+text-align:center;
+padding:70px 20px;
+}
+
+.empty-cart-icon{
+font-size:70px;
+margin-bottom:15px;
+}
+
+.empty-cart h2{
+margin-bottom:10px;
+}
+
+.empty-cart p{
+color:#777;
+margin-bottom:25px;
+}
+
+.continue-btn{
+background:#111;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:12px;
+font-weight:900;
+}
 
 /* RESPONSIVE */
-@media(max-width:1000px){
-.categories{grid-template-columns:repeat(4,1fr)}
-.products{grid-template-columns:repeat(2,1fr)}
-.brands{grid-template-columns:repeat(2,1fr)}
-.detail-box{grid-template-columns:1fr}
-}
 @media(max-width:650px){
-.navbar{height:75px;padding:0 12px}
-.brand-name{font-size:21px}
-.center-logo{width:52px;height:52px}
-.nav-btn{padding:8px 10px;font-size:12px}
-.hero{min-height:450px}
-.products{grid-template-columns:1fr}
-.brands{grid-template-columns:1fr}
-.detail-image{min-height:320px}
-.detail-image img{height:320px}
-.detail-content h1{font-size:30px}
-.detail-price{font-size:28px}
-.search-box button{padding:0 15px}
-.seller h2{font-size:30px}
-.cart-item{grid-template-columns:75px 1fr}
-.cart-item-image{width:75px;height:75px}
-.cart-item-total{grid-column:2}
-.cart-box{padding:18px}
+
+.navbar{
+height:75px;
+padding:0 12px;
+}
+
+.brand-name{
+font-size:21px;
+}
+
+.center-logo{
+width:52px;
+height:52px;
+}
+
+.nav-btn{
+padding:8px 10px;
+font-size:12px;
+}
+
+.hero{
+min-height:450px;
+}
+
+.search-box button{
+padding:0 15px;
+}
+
+.seller h2{
+font-size:30px;
+}
+
+.cart-box{
+padding:18px;
+}
+
 }
 </style>
 </head>
 
 <body>
 
+<!-- MAIN WEBSITE -->
 <div id="mainWebsite">
 
 <!-- HEADER -->
 <header>
 <nav class="navbar">
-<div class="brand-name">کوردیە</div>
+
+<div class="brand-name">
+کوردیە
+</div>
 
 <div class="center-logo">
-<img src="FB_IMG_1790953402602.jpg" alt="لۆگۆی کوردیە">
+<img
+src="FB_IMG_1790953402602.jpg"
+alt="لۆگۆی کوردیە"
+>
 </div>
 
 <div class="nav-actions">
-<button class="nav-btn" onclick="document.getElementById('searchInput').focus()">گەڕان</button>
-<button class="nav-btn" onclick="openCart()">
-🛒 سەبەت
-<span id="cartCount" class="cart-count">0</span>
+
+<button
+class="nav-btn"
+onclick="document.getElementById('searchInput').focus()"
+>
+گەڕان
 </button>
+
+<button
+class="nav-btn"
+onclick="openCart()"
+>
+🛒 سەبەت
+
+<span
+id="cartCount"
+class="cart-count"
+>
+0
+</span>
+
+</button>
+
 </div>
 </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
+
 <div class="hero-content">
+
 <h1>کوردیە</h1>
+
 <h2>بازاڕی بەرهەمە کوردییەکان</h2>
-<p>بەرهەمە کوردییەکان و براندە ناوخۆییەکان لە یەک شوێن بدۆزەرەوە.</p>
+
+<p>
+بەرهەمە کوردییەکان و براندە ناوخۆییەکان لە یەک شوێن بدۆزەرەوە.
+</p>
+
 <div class="hero-buttons">
-<a href="#products" class="primary-btn">بینینی بەرهەمەکان</a>
-<a href="https://wa.me/qr/TZGGZG6OVWXOM1" class="secondary-btn" target="_blank" rel="noopener noreferrer">ببە بە فرۆشیار</a>
+
+<a
+href="#seller"
+class="primary-btn"
+>
+بینینی بەرهەمەکان
+</a>
+
+<a
+href="https://wa.me/qr/TZGGZG6OVWXOM1"
+class="secondary-btn"
+target="_blank"
+rel="noopener noreferrer"
+>
+ببە بە فرۆشیار
+</a>
+
 </div>
+
 </div>
 </section>
 
 <!-- SEARCH -->
 <div class="search-area">
+
 <div class="search-box">
-<input type="text" id="searchInput" placeholder="بگەڕێ بۆ بەرهەم یان براند...">
-<button onclick="searchProducts()">گەڕان</button>
-</div>
-</div>
 
-<!-- PRODUCTS -->
-<section class="section products-section" id="products">
-<div class="container">
-<div class="section-title">
-<h2>بەرهەمەکان</h2>
-<p>هەڵبژاردەیەک لە بەرهەمە کوردییەکان</p>
-</div>
+<input
+type="text"
+id="searchInput"
+placeholder="بگەڕێ بۆ بەرهەم یان براند..."
+>
 
-<div class="products">
-
-<!-- PRODUCT 1 -->
-<div class="product-card">
-<div class="product-image">
-<span class="badge">نوێ</span>
-<button class="heart">♡</button>
-<img src="41f2883491daa97b85ec25b7966b46a9.jpg" alt="هەنگوینی شاخ">
-</div>
-<div class="product-info">
-<div class="brand">kardy stor</div>
-<div class="product-name">هەنگوینی شاخ</div>
-<div class="rating">★★★★★</div>
-<div class="price-row">
-<div class="price">9,000 دینار</div>
-<button class="add-btn" onclick="openProduct('هەنگوینی شاخ','kardy stor',9000,'41f2883491daa97b85ec25b7966b46a9.jpg','خواردن','هەنگوینێکی زۆر موهیمە')">بینین</button>
-</div>
-</div>
-</div>
-
-<!-- PRODUCT 2 -->
-<div class="product-card">
-<div class="product-image">
-<span class="badge">نوێ</span>
-<button class="heart">♡</button>
-👕
-</div>
-<div class="product-info">
-<div class="brand">براندی دووەم</div>
-<div class="product-name">جلی کوردی مۆدێرن</div>
-<div class="rating">★★★★★</div>
-<div class="price-row">
-<div class="price">45,000 دینار</div>
-<button class="add-btn" onclick="openProduct('جلی کوردی مۆدێرن','براندی دووەم',45000,'','جل و بەرگ','بەرهەمێکی ناوخۆیی')">بینین</button>
-</div>
-</div>
-</div>
-
-<!-- PRODUCT 3 -->
-<div class="product-card">
-<div class="product-image">
-<span class="badge">پڕفرۆش</span>
-<button class="heart">♡</button>
-🌿
-</div>
-<div class="product-info">
-<div class="brand">سروشتی کوردستان</div>
-<div class="product-name">بەرهەمی سروشتی</div>
-<div class="rating">★★★★☆</div>
-<div class="price-row">
-<div class="price">20,000 دینار</div>
-<button class="add-btn" onclick="openProduct('بەرهەمی سروشتی','سروشتی کوردستان',20000,'','سروشتی','بەرهەمێکی سروشتی')">بینین</button>
-</div>
-</div>
-</div>
-
-<!-- PRODUCT 4 -->
-<div class="product-card">
-<div class="product-image">
-<span class="badge">تایبەت</span>
-<button class="heart">♡</button>
-🎁
-</div>
-<div class="product-info">
-<div class="brand">کاری دەستی</div>
-<div class="product-name">دیاری دەستکرد</div>
-<div class="rating">★★★★★</div>
-<div class="price-row">
-<div class="price">25,000 دینار</div>
-<button class="add-btn" onclick="openProduct('دیاری دەستکرد','کاری دەستی',25000,'','دیاری','بەرهەمێکی دەستکرد')">بینین</button>
-</div>
-</div>
-</div>
+<button onclick="searchProducts()">
+گەڕان
+</button>
 
 </div>
 </div>
-</section>
 
-<!-- PRODUCT DETAIL -->
-<section class="product-detail" id="productDetail">
-<div class="container">
-<a href="#products" class="back-btn">← گەڕانەوە بۆ بەرهەمەکان</a>
-
-<div class="detail-box">
-<div class="detail-image">
-<img src="41f2883491daa97b85ec25b7966b46a9.jpg" id="detailProductImage" alt="هەنگوینی شاخ">
-</div>
-
-<div class="detail-content">
-<div class="detail-brand" id="detailBrand">kardy stor</div>
-<h1 id="detailName">هەنگوینی شاخ</h1>
-<div class="detail-category" id="detailCategory">خواردن</div>
-<div class="detail-rating">★★★★★ <span style="color:#777;font-size:14px;">(4.9)</span></div>
-<div class="detail-price" id="detailPrice">9,000 دینار</div>
-<p class="detail-description" id="detailDescription">هەنگوینێکی زۆر موهیمە</p>
-
-<div class="quantity-title">ژمارەی بەرهەم</div>
-<div class="quantity">
-<button onclick="changeQuantity(-1)">−</button>
-<span id="quantity">1</span>
-<button onclick="changeQuantity(1)">+</button>
-</div>
-
-<div class="detail-actions">
-<button class="cart-btn" onclick="addCurrentProductToCart()">🛒 زیادکردن بۆ سەبەت</button>
-<button class="buy-btn" onclick="buyNow()">کڕینی ئێستا</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- BRANDS -->
-<section class="section">
-<div class="container">
-<div class="section-title">
-<h2>براندە کوردییەکان</h2>
-<p>براندە ناوخۆییەکان لە کوردیە</p>
-</div>
-<div class="brands">
-<div class="brand-card">kardy stor</div>
-<div class="brand-card">براندی دووەم</div>
-<div class="brand-card">براندی ٣</div>
-<div class="brand-card">براندی ٤</div>
-</div>
-</div>
-</section>
+<!-- EMPTY SPACE -->
+<div class="content-space"></div>
 
 <!-- SELLER -->
-<section class="seller" id="seller">
-<h2>بەرهەمەکەت هەیە؟</h2>
-<p>ببە بە یەکێک لە فرۆشیارەکانی کوردیە و بەرهەمەکەت بە کڕیارانی زیاتر بناسێنە.</p>
-<a href="https://wa.me/qr/TZGGZG6OVWXOM1" class="seller-btn" target="_blank" rel="noopener noreferrer">ببە بە فرۆشیار</a>
+<section
+class="seller"
+id="seller"
+>
+
+<h2>
+بەرهەمەکەت هەیە؟
+</h2>
+
+<p>
+ببە بە یەکێک لە فرۆشیارەکانی کوردیە
+و بەرهەمەکەت بە کڕیارانی زیاتر بناسێنە.
+</p>
+
+<a
+href="https://wa.me/qr/TZGGZG6OVWXOM1"
+class="seller-btn"
+target="_blank"
+rel="noopener noreferrer"
+>
+ببە بە فرۆشیار
+</a>
+
 </section>
 
 <!-- FOOTER -->
 <footer>
-<div class="logo-text">کوردیە</div>
-<p>بازاڕی بەرهەمە کوردییەکان</p>
-<p style="margin-top:15px;font-size:13px;">© 2026 کوردیە — هەموو مافەکان پارێزراون.</p>
+
+<div class="logo-text">
+کوردیە
+</div>
+
+<p>
+بازاڕی بەرهەمە کوردییەکان
+</p>
+
+<p style="margin-top:15px;font-size:13px;">
+© 2026 کوردیە — هەموو مافەکان پارێزراون.
+</p>
+
 </footer>
 
 </div>
 
 <!-- CART PAGE -->
-<section class="cart-section" id="cartSection">
+<section
+class="cart-section"
+id="cartSection"
+>
+
 <div class="cart-wrapper">
+
 <div class="cart-header">
-<h1>🛒 سەبەتەکەت</h1>
-<p>کاڵاکانی هەڵبژێردراوت لێرە دەبینیت</p>
+
+<h1>
+🛒 سەبەتەکەت
+</h1>
+
+<p>
+کاڵاکانی هەڵبژێردراوت لێرە دەبینیت
+</p>
+
 </div>
+
 <div class="cart-box">
-<div id="cartContent"></div>
+
+<div id="cartContent">
+
+<div class="empty-cart">
+
+<div class="empty-cart-icon">
+🛒
+</div>
+
+<h2>
+سەبەتەکەت بەتاڵە
+</h2>
+
+<p>
+هێشتا هیچ کاڵایەکت زیاد نەکردووە.
+</p>
+
+<button
+class="continue-btn"
+onclick="closeCart()"
+>
+گەڕانەوە بۆ سەرەتا
+</button>
+
+</div>
+
+</div>
+
 </div>
 </div>
 </section>
 
+<!-- JAVASCRIPT -->
 <script>
-/* VARIABLES */
-let currentQuantity=1;
 
-let currentProduct={
-name:"هەنگوینی شاخ",
-brand:"kardy stor",
-price:9000,
-image:"41f2883491daa97b85ec25b7966b46a9.jpg",
-category:"خواردن",
-description:"هەنگوینێکی زۆر موهیمە"
-};
-
+/* CART */
 let cart=[];
-
-/* OPEN PRODUCT */
-function openProduct(name,brand,price,image,category,description){
-currentProduct={name,brand,price,image,category,description};
-
-document.getElementById("detailName").innerText=name;
-document.getElementById("detailBrand").innerText=brand;
-document.getElementById("detailPrice").innerText=formatPrice(price);
-document.getElementById("detailCategory").innerText=category;
-document.getElementById("detailDescription").innerText=description;
-
-const detailImage=document.getElementById("detailProductImage");
-
-if(image){
-detailImage.src=image;
-detailImage.style.display="block";
-}else{
-detailImage.style.display="none";
-}
-
-currentQuantity=1;
-document.getElementById("quantity").innerText=currentQuantity;
-
-document.getElementById("productDetail").scrollIntoView({behavior:"smooth"});
-}
-
-/* QUANTITY */
-function changeQuantity(number){
-currentQuantity+=number;
-if(currentQuantity<1)currentQuantity=1;
-document.getElementById("quantity").innerText=currentQuantity;
-}
-
-/* FORMAT PRICE */
-function formatPrice(price){
-return price.toLocaleString("en-US")+" دینار";
-}
-
-/* ADD CURRENT PRODUCT */
-function addCurrentProductToCart(){
-addProductToCart(currentProduct,currentQuantity);
-}
-
-/* ADD PRODUCT TO CART */
-function addProductToCart(product,quantity){
-
-if(cart.length>0){
-const currentStore=cart[0].brand;
-
-if(currentStore!==product.brand){
-alert(
-"⚠️ تەنیا لە یەک فرۆشگا دەتوانیت داواکاری بکەیت.\n\n"+
-"سەبەتەکەت ئێستا کاڵای فرۆشگای:\n"+
-currentStore+
-"\n\nتێدایە.\n\n"+
-"ئەگەر دەتەوێت لە فرۆشگای "+
-product.brand+
-" داوا بکەیت، سەبەتەکەت بەتاڵ بکە."
-);
-return;
-}
-}
-
-const existingProduct=cart.find(
-item=>item.name===product.name&&item.brand===product.brand
-);
-
-if(existingProduct){
-existingProduct.quantity+=quantity;
-}else{
-cart.push({...product,quantity:quantity});
-}
-
-updateCartCount();
-
-alert("✅ "+product.name+"\n\nبە سەرکەوتوویی زیادکرا بۆ سەبەت.");
-}
-
-/* CART COUNT */
-function updateCartCount(){
-const count=cart.reduce((total,item)=>total+item.quantity,0);
-const cartCount=document.getElementById("cartCount");
-
-cartCount.innerText=count;
-cartCount.style.display=count>0?"flex":"none";
-}
 
 /* OPEN CART */
 function openCart(){
+
 document.getElementById("mainWebsite").style.display="none";
+
 document.getElementById("cartSection").style.display="block";
+
 renderCart();
-window.scrollTo({top:0,behavior:"smooth"});
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
 }
 
 /* CLOSE CART */
 function closeCart(){
+
 document.getElementById("cartSection").style.display="none";
+
 document.getElementById("mainWebsite").style.display="block";
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* CART COUNT */
+function updateCartCount(){
+
+const count=cart.reduce(
+(total,item)=>total+item.quantity,
+0
+);
+
+const cartCount=document.getElementById("cartCount");
+
+cartCount.innerText=count;
+
+cartCount.style.display=count>0?"flex":"none";
+
+}
+
+/* FORMAT PRICE */
+function formatPrice(price){
+
+return price.toLocaleString("en-US")+" دینار";
+
 }
 
 /* RENDER CART */
 function renderCart(){
+
 const content=document.getElementById("cartContent");
 
 if(cart.length===0){
+
 content.innerHTML=`
+
 <div class="empty-cart">
-<div class="empty-cart-icon">🛒</div>
-<h2>سەبەتەکەت بەتاڵە</h2>
-<p>هێشتا هیچ کاڵایەکت زیاد نەکردووە.</p>
-<button class="continue-btn" onclick="closeCart()">بینینی بەرهەمەکان</button>
-</div>`;
+
+<div class="empty-cart-icon">
+🛒
+</div>
+
+<h2>
+سەبەتەکەت بەتاڵە
+</h2>
+
+<p>
+هێشتا هیچ کاڵایەکت زیاد نەکردووە.
+</p>
+
+<button
+class="continue-btn"
+onclick="closeCart()"
+>
+گەڕانەوە بۆ سەرەتا
+</button>
+
+</div>
+
+`;
+
 return;
+
 }
 
-const store=cart[0].brand;
-let itemsHTML="";
-let total=0;
-
-cart.forEach((item,index)=>{
-const itemTotal=item.price*item.quantity;
-total+=itemTotal;
-
-itemsHTML+=`
-<div class="cart-item">
-<div class="cart-item-image">
-${item.image
-?`<img src="${item.image}" alt="${item.name}">`
-:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:45px">🛍️</div>`
-}
-</div>
-
-<div>
-<div class="cart-item-name">${item.name}</div>
-<div class="cart-item-brand">${item.brand}</div>
-<div class="cart-item-price">${formatPrice(item.price)}</div>
-
-<div class="cart-item-actions">
-<button class="cart-qty-btn" onclick="changeCartQuantity(${index},-1)">−</button>
-<span class="cart-qty-number">${item.quantity}</span>
-<button class="cart-qty-btn" onclick="changeCartQuantity(${index},1)">+</button>
-</div>
-
-<button class="remove-item" onclick="removeFromCart(${index})">🗑️ سڕینەوە</button>
-</div>
-
-<div class="cart-item-total">${formatPrice(itemTotal)}</div>
-</div>`;
-});
-
-content.innerHTML=`
-<div class="cart-store">
-<div>فرۆشگا:</div>
-<div class="cart-store-name">${store}</div>
-</div>
-
-${itemsHTML}
-
-<div class="cart-summary">
-<div class="summary-row">
-<span>کۆی گشتی:</span>
-<span class="summary-total">${formatPrice(total)}</span>
-</div>
-
-<div class="cart-actions">
-<button class="checkout-btn" onclick="checkout()">تەواوکردنی داواکاری</button>
-<button class="continue-btn" onclick="closeCart()">زیادکردنی کاڵا</button>
-<button class="clear-cart-btn" onclick="clearCart()">بەتاڵکردنی سەبەت</button>
-</div>
-</div>`;
-}
-
-/* CHANGE CART QUANTITY */
-function changeCartQuantity(index,number){
-cart[index].quantity+=number;
-
-if(cart[index].quantity<1){
-cart[index].quantity=1;
-}
-
-updateCartCount();
-renderCart();
-}
-
-/* REMOVE */
-function removeFromCart(index){
-cart.splice(index,1);
-updateCartCount();
-renderCart();
-}
-
-/* CLEAR CART */
-function clearCart(){
-if(cart.length===0)return;
-
-const confirmClear=confirm("دڵنیایت دەتەوێت سەبەتەکە بەتاڵ بکەیت؟");
-
-if(!confirmClear)return;
-
-cart=[];
-updateCartCount();
-renderCart();
-}
-
-/* CHECKOUT */
-function checkout(){
-if(cart.length===0){
-alert("سەبەتەکەت بەتاڵە.");
-return;
-}
-
-alert("لە هەنگاوی داهاتوودا پەڕەی تەواوکردنی داواکاری COD زیاد دەکەین.");
-}
-
-/* BUY NOW */
-function buyNow(){
-addProductToCart(currentProduct,currentQuantity);
-
-if(cart.length>0&&cart[0].brand===currentProduct.brand){
-openCart();
-}
 }
 
 /* SEARCH */
 function searchProducts(){
+
 const value=document.getElementById("searchInput").value.trim();
 
 if(value===""){
+
 alert("تکایە ناوی بەرهەم یان براند بنووسە.");
+
 return;
+
 }
 
 alert("گەڕان بۆ: "+value);
+
 }
 
 /* START */
 updateCartCount();
+
 </script>
 
 </body>
