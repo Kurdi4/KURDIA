@@ -38,7 +38,15 @@ header{background:#111;color:white;position:sticky;top:0;z-index:1000;box-shadow
 .product-card{width:100%;background:white;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px rgba(0,0,0,.07);transition:.2s}
 .product-card:hover{transform:translateY(-4px)}
 /* Show the complete product photo without cropping */
-.product-image{width:100%;height:320px;object-fit:contain;object-position:center;display:block;background:#f5f5f5}
+.product-image{
+width:100%;
+height:auto;
+max-height:none;
+object-fit:contain;
+object-position:center;
+display:block;
+background:#f5f5f5;
+}
 .product-info{padding:20px}
 .product-badge{display:inline-block;background:#fff2b8;color:#8a6900;padding:4px 10px;border-radius:7px;font-size:12px;margin-bottom:8px}
 .product-name{font-size:21px;font-weight:900;margin-bottom:5px}
@@ -83,7 +91,7 @@ footer p{color:#999}
 .hero{min-height:450px}
 .search-box button{padding:0 15px}
 .products-grid{grid-template-columns:minmax(0,340px);justify-content:center}
-.product-image{height:320px}
+.product-image{height:auto}
 .seller h2{font-size:30px}
 .cart-box{padding:18px}
 .cart-item{flex-wrap:wrap}
